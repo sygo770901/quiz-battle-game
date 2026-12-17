@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>搶答知識題 多人版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="mp.css?v=2">
+</head>
+<body>
+<main class="wrap">
+
+<!-- ===== 大廳 ===== -->
+<section id="scr-lobby">
+  <div class="hero">
+    <h1>搶答知識題<span class="solo">多人版</span></h1>
+    <p>開一間房，把連結傳給朋友，最多 8 人一起搶答。3000 題、9 大分類，題目來自 Open Trivia Database。</p>
+    <div class="rule-chips">
+      <span>搶答 10 秒</span><span>答題 10 秒</span><span>答錯換人搶</span><span>約 15% 點名丟骰子</span>
+    </div>
+  </div>
+
+  <div class="panel lobby-me">
+    <label class="lab-name" for="nick">你的暱稱</label>
+    <input id="nick" maxlength="10" placeholder="例如：昱豪" autocomplete="nickname">
+    <div id="join-target" class="join-target hidden"></div>
+    <div class="lobby-actions">
+      <button class="btn-start" id="btn-create" type="button">開房間</button>
+      <div class="code-join">
+        <input id="code-in" maxlength="5" placeholder="房號" autocapitalize="characters" autocomplete="off">
+        <button class="btn-join" id="btn-code-join" type="button">輸入房號加入</button>
+      </div>
+    </div>
+    <p class="err" id="lobby-err"></p>
+  </div>
+
+  <div class="panel">
+    <h2>正在開的房間 <span class="live-dot" id="lobby-status">連線中…</span></h2>
+    <p class="sub">點一下就能加入。遊戲中的房間進去會先觀戰，下一局自動加入。</p>
+    <div id="room-list" class="room-list"><div class="empty">目前沒有房間，按「開房間」開第一間吧！</div></div>
+  </div>
+
+  <p class="solo-link"><a href="qiang-da-zhi-shi-ti-you-xi-dan-ren-ban.html">想自己練習？玩單人版（含道具卡）→</a></p>
+  <p class="credit">題目來源：<a href="https://opentdb.com/" target="_blank" rel="noopener">Open Trivia Database</a>（CC BY-SA 4.0），已翻譯為繁體中文。</p>
+</section>
+
+<!-- ===== 房間 ===== -->
+<section id="scr-room" class="hidden">
+  <div class="room-head">
+    <div>
+      <div class="lab">房號</div>
+      <div class="room-code num" id="room-code">-----</div>
+    </div>
+    <div class="share-btns">
+      <button class="ghost" id="btn-copy" type="button">複製連結</button>
+      <button class="ghost" id="btn-share" type="button">分享</button>
+      <a class="ghost line" id="btn-line" target="_blank" rel="noopener">傳 LINE</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>玩家 <span class="num" id="pcount">0/8</span></h2>
+      <div id="room-players" class="plist"></div>
+      <button class="ghost leave" id="btn-leave" type="button">離開房間</button>
+    </div>
+    <div class="panel">
+      <div id="host-setup">
+        <h2>房主設定</h2>
+        <p class="sub">選分類和題數（至少 10 題），人到齊就按開始。</p>
+        <div class="cat-grid" id="cat-grid"></div>
+        <div class="row-btns">
+          <button class="ghost" id="cat-all" type="button">全部開啟</button>
+          <button class="ghost" id="cat-none" type="button">全部關閉</button>
+        </div>
+        <h2 style="margin-top:18px">題數</h2>
+        <div class="count-row">
+          <button class="stepper" id="count-minus" type="button" aria-label="減少">−</button>
+          <input id="qcount" type="number" inputmode="numeric" min="10" value="10">
+          <span class="unit">題</span>
+          <button class="stepper" id="count-plus" type="button" aria-label="增加">＋</button>
+        </div>
+        <div class="presets" id="presets"></div>
+        <p class="sub" id="pool-info" style="margin-top:10px"></p>
+        <p class="err" id="setup-err"></p>
+        <button class="btn-start" id="btn-start" type="button">開始遊戲</button>
+      </div>
+      <div id="guest-wait" class="hidden">
+        <h2>等房主開始</h2>
+        <p class="sub" id="guest-settings"></p>
+        <div class="wait-anim">⏳</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 遊戲 ===== -->
+<section id="scr-game" class="hidden">
+  <div class="hud">
+    <div class="box"><span class="lab">題目</span><span class="val" id="hud-q">1 / 10</span></div>
+    <div class="box"><span class="lab">我的分數</span><span class="val" id="hud-score">0</span></div>
+    <div class="box"><span class="lab">房號</span><span class="val" id="hud-code">-</span></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btn-mute" type="button" aria-label="音效開關">音效：開</button>
+    <button class="icon-btn hidden" id="btn-end" type="button">結束本局</button>
+    <button class="icon-btn" id="btn-leave2" type="button">離開</button>
+  </div>
+  <div class="progress"><i id="progress-fill"></i></div>
+  <div id="spectator" class="spectator hidden">你在觀戰中，下一局開始會自動加入。</div>
+  <div class="strip" id="strip"></div>
+
+  <div class="stage">
+    <div class="phase-row">
+      <span class="phase-badge" id="phase-badge">搶答時間</span>
+      <span class="timer-num" id="timer-num">10</span>
+    </div>
+    <div class="timer-bar"><i id="timer-fill"></i></div>
+    <div class="q-meta" id="q-meta"></div>
+    <p class="question" id="question" aria-live="polite"></p>
+    <div class="status-line" id="status-line"></div>
+
+    <div class="buzz-wrap hidden" id="buzz-wrap">
+      <button class="btn-buzz" id="btn-buzz" type="button">搶答</button>
+      <p class="buzz-hint" id="buzz-hint">最快按的人先答；答錯換下一個人搶</p>
+    </div>
+
+    <div class="dice-wrap hidden" id="dice-wrap">
+      <div class="dice" id="dice"><div class="pips" id="dice-pips"></div></div>
+      <button class="btn-dice hidden" id="btn-dice" type="button">丟骰子</button>
+      <p class="dice-result" id="dice-result"></p>
+    </div>
+
+    <div class="options hidden" id="options"></div>
+    <div id="reveal-slot"></div>
+  </div>
+</section>
+
+<!-- ===== 結算 ===== -->
+<section id="scr-result" class="hidden">
+  <div class="result-hero">
+    <div class="grade" id="res-title">本局結束</div>
+    <div class="score" id="res-winner">-</div>
+    <div class="score-lab" id="res-sub"></div>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2>最終排名</h2>
+      <div id="res-rank"></div>
+    </div>
+    <div class="panel">
+      <h2>每題回顧</h2>
+      <p class="sub">點開看答案、英文原文和每個人的作答。</p>
+      <div id="res-review"></div>
+    </div>
+  </div>
+  <div class="result-actions">
+    <button class="btn-again" id="btn-again" type="button">再玩一局</button>
+    <button class="btn-back" id="btn-leave3" type="button">離開房間</button>
+  </div>
+  <p class="sub center" id="again-hint"></p>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script src="bank.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

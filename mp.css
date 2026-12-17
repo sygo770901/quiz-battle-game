@@ -1,0 +1,73 @@
+/* 多人版額外樣式 */
+html,body{overflow-x:hidden}
+.lobby-me{margin-top:18px}
+.lab-name{display:block;font-weight:900;font-size:16px;margin-bottom:8px}
+#nick,#code-in{width:100%;height:54px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font-size:20px;font-weight:700;padding:0 14px;font-family:inherit}
+#code-in{text-transform:uppercase;letter-spacing:.2em;font-family:"Baloo 2","Noto Sans TC";width:120px;flex:0 0 120px;text-align:center}
+.lobby-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:stretch}
+.lobby-actions .btn-start{width:100%;margin:0}
+.code-join{display:flex;gap:8px;min-width:0}
+.btn-join{flex:1;min-width:0;border:2px solid var(--brand);background:var(--chip);color:var(--brand);border-radius:18px;font-size:17px;font-weight:900;min-height:54px;padding:0 10px}
+@media(max-width:640px){.lobby-actions{grid-template-columns:1fr}}
+.join-target{margin-top:12px;background:var(--chip);border-radius:14px;padding:12px 14px;font-weight:700}
+.join-target button{margin-top:10px;width:100%}
+.lobby-me + .panel{margin-top:18px}
+.live-dot{font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+.live-dot.on{color:var(--good)}
+.room-list{display:flex;flex-direction:column;gap:10px}
+.room-list .empty{color:var(--muted);padding:14px;text-align:center;border:2px dashed var(--line);border-radius:16px}
+.room-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--panel2);border-radius:16px;padding:12px 14px;min-height:64px}
+.room-item:hover{border-color:var(--brand)}
+.room-item:disabled{opacity:.5;cursor:not-allowed}
+.room-item .rc{font-family:"Baloo 2";font-size:24px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
+.room-item .rh{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.room-item .rn{font-family:"Baloo 2";font-weight:800;font-size:18px}
+.tag{font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.wait{background:#d1fae5;color:#065f46}
+.tag.play{background:#fef3c7;color:#92400e}
+.solo-link{text-align:center;margin:22px 0 4px;font-weight:800}
+.solo-link a,.credit a{color:var(--brand)}
+.credit{text-align:center;color:var(--muted);font-size:13px}
+.room-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--stage);color:#fff;border-radius:24px;padding:18px 22px;box-shadow:var(--shadow)}
+.room-head .lab{font-size:13px;color:#dbe2ff;font-weight:700}
+.room-code{font-size:46px;font-weight:800;letter-spacing:.18em;line-height:1}
+.share-btns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.share-btns .ghost{color:#fff;border-color:rgba(255,255,255,.5);text-decoration:none;display:inline-flex;align-items:center}
+.share-btns .line{background:#06c755;border-color:#06c755}
+.plist{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;border:3px solid}
+.pl .nm{font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .badge{font-size:12px;font-weight:900;background:var(--accent);color:#451a03;border-radius:999px;padding:2px 8px}
+.pl .me{font-size:12px;color:var(--muted);font-weight:700}
+.leave{width:100%}
+.wait-anim{font-size:48px;text-align:center;animation:pulse 1.4s infinite}
+.btn-start:disabled{opacity:.5;cursor:not-allowed}
+.spectator{background:var(--accent);color:#451a03;font-weight:900;border-radius:14px;padding:10px 14px;margin-bottom:12px;text-align:center}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.chip-p{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:6px 12px 6px 6px;min-width:0;transition:transform .2s}
+.chip-p .av{width:34px;height:34px;flex-basis:34px;font-size:18px}
+.chip-p .nm{font-size:13px;font-weight:800;max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.chip-p .sc{font-family:"Baloo 2";font-weight:800;font-size:18px;line-height:1}
+.chip-p.answering{border-color:var(--buzz);transform:translateY(-2px);box-shadow:0 6px 16px rgba(225,29,72,.3)}
+.chip-p.locked{opacity:.45}
+.chip-p.picked{border-color:var(--accent)}
+.status-line{min-height:28px;font-weight:900;font-size:18px;text-align:center;margin-bottom:10px;color:#fde68a}
+.btn-buzz:disabled{filter:grayscale(.7);opacity:.6;animation:none}
+.rank-row .av{width:36px;height:36px;flex-basis:36px;font-size:18px}
+.rv-out{display:block}
+.center{text-align:center}
+@media(max-width:460px){
+  .wrap{padding:14px 12px 40px}
+  .hero{padding:22px 18px 18px;border-radius:22px}
+  .panel{padding:16px}
+  .room-code{font-size:38px}
+  .hud{gap:6px}
+  .hud .box{padding:6px 10px;min-height:50px}
+  .hud .val{font-size:20px}
+  .icon-btn{min-height:50px;min-width:50px;font-size:13px;padding:6px 8px}
+  .stage{padding:16px;border-radius:20px}
+  .timer-num{font-size:36px}
+  .btn-buzz{height:120px;width:100%}
+  .opt{padding:12px;min-height:60px;font-size:17px}
+}
