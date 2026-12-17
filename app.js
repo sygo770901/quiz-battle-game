@@ -80,17 +80,20 @@ function joinLobby(){
   });
 }
 function leaveLobby(){ if (lobbyCh){ sb.removeChannel(lobbyCh); lobbyCh = null; lobbyReady = false; } }
-var lastLobbyMeta = "";
+var lastLobbyMeta = "", lastLobbyTrack = 0, lobbyTrackTimer = null;
 function publishLobby(){
   if (R && S && S.hostId === myId){
     if (!lobbyCh){ joinLobby(); return; }
     if (!lobbyReady) return;
-    var meta = { room: R.code, host: myName(), n: presentList().length, max: MAX, status: S.status };
+    var meta = { room: R.code, host: myName(), n: Math.max(1, presentList().length), max: MAX, status: S.status };
     var key = JSON.stringify(meta);
     if (key === lastLobbyMeta) return;
-    lastLobbyMeta = key; lobbyCh.track(meta);
+    /* Supabase 免費方案：每個連線 30 秒內最多 5 次 Presence 更新，所以至少隔 7 秒才更新一次大廳資訊 */
+    var wait = lastLobbyTrack + 7000 - Date.now();
+    if (wait > 0){ clearTimeout(lobbyTrackTimer); lobbyTrackTimer = setTimeout(publishLobby, wait + 50); return; }
+    lastLobbyMeta = key; lastLobbyTrack = Date.now(); lobbyCh.track(meta);
   } else if (lobbyCh && lobbyReady && lastLobbyMeta){
-    lastLobbyMeta = ""; lobbyCh.untrack();
+    clearTimeout(lobbyTrackTimer); lastLobbyMeta = ""; lobbyCh.untrack();
   }
 }
 function lobbyRooms(){
@@ -196,6 +199,7 @@ function leaveRoom(silent){
   if (R && R.ch){ try { R.ch.untrack(); } catch (e) {} sb.removeChannel(R.ch); }
   var wasHost = isHost();
   R = null; S = null; L.qn = -1;
+  clearTimeout(lobbyTrackTimer);
   if (wasHost && lobbyCh && lobbyReady && lastLobbyMeta){ lastLobbyMeta = ""; lobbyCh.untrack(); }
   if (!silent){
     history.replaceState(null, "", location.pathname + (DEBUG ? "?debug=1" : ""));
